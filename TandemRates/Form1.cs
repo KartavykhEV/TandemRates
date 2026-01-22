@@ -39,24 +39,29 @@ namespace TandemRates
 
             comboBoxWindows.Items.AddRange(winItems);
 
-     
+
         }
 
         private void StartButton_Click(object sender, EventArgs e)
         {
             IntPtr win = (comboBoxWindows.SelectedItem as winItem).Handle;
+            int tabCount = 0;
+            if (!Int32.TryParse(textBoxTabsCount.Text, out tabCount))
+            {
+                MessageBox.Show("Указано нечитаемое значение кол-ва переходов"); return;
+            }
 
             if (win != IntPtr.Zero)
             {
                 SetForegroundWindow(win);
-                foreach(var line in textBoxValues.Lines)
+                foreach (var line in textBoxValues.Lines)
                 {
-                    foreach(var item in line) SendKeys.SendWait(item.ToString());
-                    for(int i=0; i<3; i++)
+                    foreach (var item in line) SendKeys.SendWait(item.ToString());
+                    for (int i = 0; i < tabCount; i++)
                         SendKeys.SendWait("{TAB}");
                 }
-                
-                
+
+
                 //SendKeys.SendWait("{ENTER}");
                 SendKeys.Flush();
             }
