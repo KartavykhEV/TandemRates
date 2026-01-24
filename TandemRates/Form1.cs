@@ -25,20 +25,31 @@ namespace TandemRates
 
         [DllImport("user32.dll")]
         private static extern bool SetForegroundWindow(IntPtr hWnd);
-        public Form1()
+
+        private void scanWinList()
         {
-            this.AutoScaleMode = AutoScaleMode.Dpi; // Или AutoScaleMode.Font
-            InitializeComponent();
-            // Example usage in a console or GUI application
             List<WindowManager.WindowInfo> windows = WindowManager.GetAllWindows();
-            List<String> winList = new List<string>();
             Console.WriteLine($"Found {windows.Count} windows:");
 
             winItems = windows.Where(i => !string.IsNullOrEmpty(i.Title)).
                 Select(i => new winItem() { Title = i.Title, ClassName = i.ClassName, Handle = i.Handle }).ToArray();
 
+            comboBoxWindows.BeginUpdate();
+            IntPtr? selected = ((winItem)comboBoxWindows.SelectedItem)?.Handle;
+            comboBoxWindows.Items.Clear();
             comboBoxWindows.Items.AddRange(winItems);
+            if(selected != null)
+                comboBoxWindows.SelectedItem = winItems.FirstOrDefault(i => i.Handle == selected);
 
+            comboBoxWindows.EndUpdate();
+        }
+
+        public Form1()
+        {
+            this.AutoScaleMode = AutoScaleMode.Dpi; // Или AutoScaleMode.Font
+            InitializeComponent();
+            // Example usage in a console or GUI application
+            scanWinList();
 
         }
 
@@ -65,6 +76,11 @@ namespace TandemRates
                 //SendKeys.SendWait("{ENTER}");
                 SendKeys.Flush();
             }
+        }
+
+        private void comboBoxWindows_DropDown(object sender, EventArgs e)
+        {
+            scanWinList();
         }
     }
 

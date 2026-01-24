@@ -32,13 +32,13 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.comboBoxWindows = new System.Windows.Forms.ComboBox();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.textBoxValues = new System.Windows.Forms.TextBox();
+            this.splitter1 = new System.Windows.Forms.Splitter();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.textBoxTabsCount = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
             this.StartButton = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
-            this.splitter1 = new System.Windows.Forms.Splitter();
-            this.textBoxValues = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.textBoxTabsCount = new System.Windows.Forms.TextBox();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -62,6 +62,7 @@
             this.comboBoxWindows.Name = "comboBoxWindows";
             this.comboBoxWindows.Size = new System.Drawing.Size(1369, 33);
             this.comboBoxWindows.TabIndex = 4;
+            this.comboBoxWindows.DropDown += new System.EventHandler(this.comboBoxWindows_DropDown);
             // 
             // panel3
             // 
@@ -73,6 +74,24 @@
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(1379, 555);
             this.panel3.TabIndex = 6;
+            // 
+            // textBoxValues
+            // 
+            this.textBoxValues.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textBoxValues.Location = new System.Drawing.Point(0, 0);
+            this.textBoxValues.Multiline = true;
+            this.textBoxValues.Name = "textBoxValues";
+            this.textBoxValues.Size = new System.Drawing.Size(504, 555);
+            this.textBoxValues.TabIndex = 5;
+            // 
+            // splitter1
+            // 
+            this.splitter1.Dock = System.Windows.Forms.DockStyle.Right;
+            this.splitter1.Location = new System.Drawing.Point(504, 0);
+            this.splitter1.Name = "splitter1";
+            this.splitter1.Size = new System.Drawing.Size(3, 555);
+            this.splitter1.TabIndex = 3;
+            this.splitter1.TabStop = false;
             // 
             // panel1
             // 
@@ -86,6 +105,23 @@
             this.panel1.Padding = new System.Windows.Forms.Padding(11, 10, 11, 10);
             this.panel1.Size = new System.Drawing.Size(872, 555);
             this.panel1.TabIndex = 2;
+            // 
+            // textBoxTabsCount
+            // 
+            this.textBoxTabsCount.Location = new System.Drawing.Point(458, 284);
+            this.textBoxTabsCount.Name = "textBoxTabsCount";
+            this.textBoxTabsCount.Size = new System.Drawing.Size(182, 31);
+            this.textBoxTabsCount.TabIndex = 4;
+            this.textBoxTabsCount.Text = "3";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(22, 287);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(367, 25);
+            this.label2.TabIndex = 3;
+            this.label2.Text = "Кол-во переходов между оценками";
             // 
             // StartButton
             // 
@@ -105,44 +141,9 @@
             this.label1.Dock = System.Windows.Forms.DockStyle.Top;
             this.label1.Location = new System.Drawing.Point(11, 10);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(804, 225);
+            this.label1.Size = new System.Drawing.Size(804, 250);
             this.label1.TabIndex = 2;
             this.label1.Text = resources.GetString("label1.Text");
-            // 
-            // splitter1
-            // 
-            this.splitter1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.splitter1.Location = new System.Drawing.Point(504, 0);
-            this.splitter1.Name = "splitter1";
-            this.splitter1.Size = new System.Drawing.Size(3, 555);
-            this.splitter1.TabIndex = 3;
-            this.splitter1.TabStop = false;
-            // 
-            // textBoxValues
-            // 
-            this.textBoxValues.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textBoxValues.Location = new System.Drawing.Point(0, 0);
-            this.textBoxValues.Multiline = true;
-            this.textBoxValues.Name = "textBoxValues";
-            this.textBoxValues.Size = new System.Drawing.Size(504, 555);
-            this.textBoxValues.TabIndex = 5;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(22, 287);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(367, 25);
-            this.label2.TabIndex = 3;
-            this.label2.Text = "Кол-во переходов между оценками";
-            // 
-            // textBoxTabsCount
-            // 
-            this.textBoxTabsCount.Location = new System.Drawing.Point(458, 284);
-            this.textBoxTabsCount.Name = "textBoxTabsCount";
-            this.textBoxTabsCount.Size = new System.Drawing.Size(182, 31);
-            this.textBoxTabsCount.TabIndex = 4;
-            this.textBoxTabsCount.Text = "3";
             // 
             // Form1
             // 
@@ -154,7 +155,7 @@
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.Name = "Form1";
             this.Padding = new System.Windows.Forms.Padding(6, 5, 6, 5);
-            this.Text = "Form1";
+            this.Text = "Tandem rates";
             this.panel2.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
